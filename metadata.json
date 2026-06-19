@@ -1,0 +1,6 @@
+{
+  "name": "Student Performance Detector",
+  "description": "Premium student performance prediction system utilizing advanced machine learning heuristics and Gemini AI customized feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
