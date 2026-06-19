@@ -1,0 +1,2 @@
+# Student-Performance-Prediction-
+Student Performance Prediction Model is a Deep Learning-based system that predicts student grades (A–F) using academic, demographic, and lifestyle factors. The model uses TensorFlow/Keras, SMOTE for class balancing, and a web application interface to provide predictions and personalized academic feedback.
