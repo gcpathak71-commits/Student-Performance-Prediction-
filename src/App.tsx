@@ -4,8 +4,9 @@ import Navbar from "./components/Navbar";
 import PredictorForm from "./components/PredictorForm";
 import ResultDisplay from "./components/ResultDisplay";
 import { PredictionInputs, PredictionResult } from "./types";
+import { runHeuristicPrediction } from "./prediction";
 import { AnimatePresence, motion } from "motion/react";
-import { Sparkles, AlertCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState<"predict" | "result">("predict");
@@ -13,33 +14,19 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Send input data to Express backend to execute neural weight calculation
   const handleCalculatePrediction = async (inputs: PredictionInputs) => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch("/api/predict", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(inputs),
-      });
-
-      if (!response.ok) {
-        throw new Error("Local model simulation response returned with errors.");
-      }
-
-      const result: PredictionResult = await response.json();
+      const result = runHeuristicPrediction(inputs);
       setPrediction(result);
-      // Give a highly premium feeling delay to simulate neural network weight calculation
       setTimeout(() => {
         setIsLoading(false);
         setCurrentStep("result");
       }, 750);
     } catch (err: any) {
       console.error(err);
-      setError(err.message || "Failed to establish handshake with neural predictor service.");
+      setError(err.message || "Prediction could not be completed.");
       setIsLoading(false);
     }
   };
