@@ -13,6 +13,8 @@ export default function App() {
   const [prediction, setPrediction] = useState<PredictionResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  // v2.1 - GitHub Pages deployment fix
 
   const handleCalculatePrediction = async (inputs: PredictionInputs) => {
     setIsLoading(true);
